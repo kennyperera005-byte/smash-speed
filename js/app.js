@@ -396,3 +396,7 @@ async function fillSample(m) {
   refresh();
   await work();
 }
+
+// Everything is wired up, so the page can be used. Taps before this would be lost.
+file.disabled = false;
+$('#sample').disabled = false;

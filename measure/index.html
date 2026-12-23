@@ -10,6 +10,16 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/BricolageGrotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css">
+<link rel="modulepreload" href="../js/video.js">
+<link rel="modulepreload" href="../js/stage.js">
+<link rel="modulepreload" href="../js/track.js">
+<link rel="modulepreload" href="../js/audio.js">
+<link rel="modulepreload" href="../js/estimate.js">
+<link rel="modulepreload" href="../js/court.js">
+<link rel="modulepreload" href="../js/result.js">
+<link rel="modulepreload" href="../js/mp4.js">
+<link rel="modulepreload" href="../js/physics.js">
+<link rel="modulepreload" href="../js/solve.js">
 <script type="module" src="../js/app.js"></script>
 </head>
 <body>
@@ -29,8 +39,8 @@
     <div class="step__head"><h2 id="h1s">1. Choose your clip</h2><p>One smash, filmed from the side with the camera still. Slow motion is best. <a href="../#film">How to film it</a></p></div>
     <div>
       <div class="drop" id="drop">
-        <input type="file" id="file" accept="video/*,.mov,.mp4,.m4v"><label class="btn btn--main" for="file">Choose a video</label>
-        <p>or drop one here. No clip yet? <button class="link" type="button" id="sample">Try the simulated smash</button></p>
+        <input type="file" id="file" accept="video/*,.mov,.mp4,.m4v" disabled><label class="btn btn--main" for="file">Choose a video</label>
+        <p>or drop one here. No clip yet? <button class="link" type="button" id="sample" disabled>Try the simulated smash</button></p>
       </div>
       <p class="facts" id="facts" role="status"></p>
       <p class="problem" id="clip-problem" role="alert" hidden></p>

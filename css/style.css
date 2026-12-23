@@ -120,6 +120,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .step__wait { color: var(--soft); font-style: italic; }
 .drop { border: 1.5px dashed var(--edge); border-radius: 12px; padding: clamp(1.75rem, 5vw, 3.5rem); text-align: center; transition: background-color .2s, border-color .2s; }
 .drop.is-over { background: var(--surface); border-color: var(--accent); }
+.drop input:disabled + label, .link:disabled { opacity: .5; cursor: progress; pointer-events: none; }
 .drop p { color: var(--soft); margin: 1rem 0 0; }
 .drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .drop input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 3px; }
