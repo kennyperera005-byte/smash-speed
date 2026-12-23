@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { advance, aim, speed, speedBefore } from '../js/physics.js';
-import { solveCamera, project, enoughCourtPoints, COURT_POINTS } from '../js/court.js';
-import { estimate, checks, EstimateError } from '../js/estimate.js';
-import { findMover } from '../js/track.js';
+import { advance, aim, speed, speedBefore } from '../engine/physics.js';
+import { solveCamera, project, enoughCourtPoints, COURT_POINTS } from '../engine/court.js';
+import { estimate, checks, EstimateError } from '../engine/estimate.js';
+import { findMover } from '../engine/track.js';
 import { fakeSmash, lookAt } from './helpers.js';
 
 test('a falling shuttle settles at sqrt(g L)', () => {

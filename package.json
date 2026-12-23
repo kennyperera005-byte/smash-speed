@@ -1,9 +1,35 @@
 {
   "name": "smash-speed",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Estimate a badminton smash speed from a phone video, with an honest error range.",
   "type": "module",
   "license": "MIT",
-  "scripts": { "test": "node --test tests/*.test.js", "start": "python3 -m http.server 8000" }
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "python3 -m http.server 4173 -d out",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test 'tests/*.test.*'",
+    "test:engine": "node tests/coverage.mjs 300",
+    "test:e2e": "next build && node tests/e2e/run.mjs"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.66.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2"
+  }
 }

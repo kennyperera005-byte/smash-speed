@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { readMp4 } from '../js/mp4.js';
+import { readMp4 } from '../engine/mp4.js';
 
-const sample = fs.readFileSync(new URL('../sample/simulated-smash.mp4', import.meta.url));
+const sample = fs.readFileSync(new URL('../public/sample/simulated-smash.mp4', import.meta.url));
 const box = (type, ...parts) => { const b = Buffer.concat(parts), h = Buffer.alloc(8); h.writeUInt32BE(b.length + 8); typeof type === 'number' ? h.writeUInt32BE(type, 4) : h.write(type, 4, 'latin1'); return Buffer.concat([h, b]); };
 const u32 = (...n) => { const b = Buffer.alloc(4 * n.length); n.forEach((v, i) => b.writeUInt32BE(v, i * 4)); return b; };
 

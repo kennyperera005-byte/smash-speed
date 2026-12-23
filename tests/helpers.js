@@ -1,6 +1,6 @@
-import { advance, aim, SHUTTLES } from '../js/physics.js';
-import { camera, project, COURT_POINTS } from '../js/court.js';
-import { random } from '../js/solve.js';
+import { advance, aim, SHUTTLES } from '../engine/physics.js';
+import { camera, project, solveCamera, toFloor, COURT_POINTS } from '../engine/court.js';
+import { random } from '../engine/solve.js';
 
 // A camera standing at `eye`, looking at `target`. f is focal length in frame widths.
 export function lookAt(eye, target, f, W, H) {
@@ -69,4 +69,13 @@ export function fakeSmash(seed, { fps = 240, mode = 'court', kmh, frames = 14 } 
     geometry = { kind: 'length', a: tap(project(cam.P, [...c, 0]), 3), b: tap(project(cam.P, [...c, 1.8]), 3), metres: 1.8 * (1 + r.normal() * 0.01), lengthSpread: 0.01, depthSpread: 0.04, angleSpread: 6 };
   }
   return { truth: v0 * 3.6, L, input: { W, H, rotation: 0, dt, obs, contact, shuttle: type, geometry } };
+}
+
+/** Swaps court lines for the player's height, as someone would tap it: a step from the hit, a little out, 4 px off. */
+export function byHeight(input, seed) {
+  const cam = solveCamera(input.geometry.points, input.W, input.H, 3), at = cam && toFloor(cam.P, input.geometry.from.u, input.geometry.from.v);
+  if (!at) return false;
+  const w = (k) => Math.sin(seed * k * 7.13), tap = (z, k) => { const p = project(cam.P, [at[0] + 0.4 * w(1), at[1] + 0.4 * w(2), z]); return { u: p[0] + 4 * w(k), v: p[1] + 4 * w(k + 1) }; };
+  input.geometry = { kind: 'length', a: tap(0, 3), b: tap(1.7 * (1 + 0.012 * w(9)), 5), metres: 1.7, lengthSpread: 0.02, depthSpread: 0.08, angleSpread: 6 };
+  return true;
 }

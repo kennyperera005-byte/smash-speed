@@ -1,8 +1,8 @@
 // Draws the simulated smash, one frame at a time. The physics is the same drag law the app
 // fits, so this clip checks the video reading, tracking and geometry. It is not proof of real-world accuracy.
-import { advance, aim } from '../js/physics.js';
-import { project, COURT_POINTS, COURT } from '../js/court.js';
-import { random } from '../js/solve.js';
+import { advance, aim } from '../engine/physics.js';
+import { project, COURT_POINTS, COURT } from '../engine/court.js';
+import { random } from '../engine/solve.js';
 import { lookAt } from '../tests/helpers.js';
 
 const W = 1920, H = 1080, FPS = 240, KMH = 300, L = 4.5;
