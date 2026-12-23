@@ -30,7 +30,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <footer className="wrap mt-20 pb-32 text-[.95rem] text-mist md:pb-10"><div className="flex flex-wrap justify-between gap-x-10 gap-y-4 border-t border-line pt-6">
             <p className="max-w-xl">Speeds are estimates from video. They have been tested on simulated smashes, not yet against a radar gun.</p>
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
-              {[['/guide', 'How to film'], ['/guide#method', 'How it works'], ['/privacy', 'Privacy']].map(([h, t]) => <li key={h}><Link className="inline-block py-1.5 underline-offset-4 hover:text-chalk hover:underline" href={h}>{t}</Link></li>)}
+              {[['/guide', 'How to film'], ['/guide#method', 'How it works'], ['/privacy', 'Privacy and terms']].map(([h, t]) => <li key={h}><Link className="inline-block py-1.5 underline-offset-4 hover:text-chalk hover:underline" href={h}>{t}</Link></li>)}
               <li><a className="inline-block py-1.5 underline-offset-4 hover:text-chalk hover:underline" href="https://ryanperera.blog">By Ryan Perera</a></li>
             </ul>
           </div></footer>
