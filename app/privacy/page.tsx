@@ -7,7 +7,7 @@ const PRIVACY: [string, React.ReactNode][] = [
   ['Your results', <>If you save a smash, the numbers are kept in this browser: speed, range, date and how it was measured. They aren’t sent to us. You can delete one result or all of them in <Link href="/progress" className="link">My Progress</Link>.</>],
   ['About you', 'There are no accounts, cookies, adverts or tracking. We don’t ask for your name, age or email. If you enter a player’s height, it’s used for that one measurement and not saved.'],
   ['Sharing', 'Nothing is shared unless you choose to. A result card shows the speed, its range and the date, not who you are.'],
-  ['The website', 'GitHub hosts these pages. Like any web host, it can see the internet address of devices that visit. The pages load nothing from other companies.'],
+  ['The website', `${process.env.NEXT_PUBLIC_HOST} hosts these pages. Like any web host, it can see the internet address of devices that visit. The pages load nothing from other companies.`],
   ['Children and other people', 'There’s no chat, no public ranking and nothing to buy. Ask people before you film them, and ask a parent or guardian before filming a child.'],
 ];
 const SPEEDS: [string, React.ReactNode][] = [
